@@ -635,7 +635,79 @@ const rawMeetingsData = {
         }
     ],
     
-    // OCTOBER 2025 - Content & Initial Engagement  
+    // OCTOBER 2025 - Content & Initial Engagement (Month 3-4 tactical focus)
+    "2025-09-30": [
+        {
+            title: "Content Pipeline Strategy Session",
+            type: "strategic",
+            duration: "1.0h",
+            participants: "DevRel, Content Team, Technical Writers",
+            objectives: "Plan October content calendar focusing on 'Fine-Tuning LTX Video' and 'ComfyUI integration' blog posts per tactical plan",
+            outcome: "October content roadmap aligned with Month 3-4 focus on consistent content output"
+        },
+        {
+            title: "Podcast Research & Outreach Planning",
+            type: "tactical",
+            duration: "0.75h",
+            participants: "DevRel, Marketing Research, Content Strategy",
+            objectives: "Research and create initial shortlist of 15 gen-AI podcasts ranked by reach & relevance",
+            outcome: "Strategic podcast outreach foundation established for content engagement"
+        }
+    ],
+    "2025-10-01": [
+        {
+            title: "Lightning Talk Preparation Workshop",
+            type: "creative",
+            duration: "1.0h",
+            participants: "DevRel, Engineering Team Leads",
+            objectives: "Prepare internal advocates for short lightning talks at local meetups as part of initial internal advocacy strategy",
+            outcome: "Internal engineers ready to deliver community presentations supporting Month 3-4 advocacy goals"
+        },
+        {
+            title: "Creator Collaboration Strategy Planning",
+            type: "strategic",
+            duration: "0.75h",
+            participants: "DevRel, Social Media Team, Brand Manager",
+            objectives: "Plan 'Creator to Coder' challenge launch and TikTok/Instagram Reels engagement campaigns",
+            outcome: "Creator collaboration framework established aligned with Month 3-4 engagement objectives"
+        }
+    ],
+    "2025-10-02": [
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "DevRel, CTO",
+            objectives: "October kickoff review and Month 3-4 tactical alignment confirmation",
+            outcome: "Strategic alignment on content & engagement priorities for October established"
+        },
+        {
+            title: "AI MythBusters Blog Series Planning",
+            type: "creative",
+            duration: "1.0h",
+            participants: "DevRel, Technical Writers, AI Research Team",
+            objectives: "Plan 'AI MythBusters' series debunking common misconceptions in generative video per tactical plan",
+            outcome: "Technical blog series framework established with research backing and editorial timeline"
+        }
+    ],
+    "2025-10-03": [
+        {
+            title: "Community Platform Enhancement",
+            type: "tactical",
+            duration: "0.75h",
+            participants: "DevRel, Community Manager, UX Designer",
+            objectives: "Optimize Discord and forum platforms for increased engagement supporting Month 3-4 community focus",
+            outcome: "Community platforms enhanced and ready for scaled engagement initiatives"
+        },
+        {
+            title: "Local Meetup Strategy & Venue Planning",
+            type: "tactical",
+            duration: "0.75h",
+            participants: "DevRel, Event Coordinator, Local Venue Contacts",
+            objectives: "Finalize Tel Aviv meetup strategy and venue shortlist to support community engagement goals",
+            outcome: "November meetup foundation established with venue options and engagement strategy"
+        }
+    ],  
     "2025-10-12": [
         {
             title: "Creator → Coder Challenge Kick-off",
@@ -670,20 +742,12 @@ const rawMeetingsData = {
             outcome: "European podcast outreach campaign launched"
         },
         {
-            title: "Internal Guest Brief – Mobile AI Lead",
+            title: "Mobile AI Podcast Preparation",
             type: "creative",
             duration: "0.5h",
-            participants: "DevRel, Dana (Mobile Lead), Content Producer",
-            objectives: "Prep Dana for podcast segment on Photoleap",
-            outcome: "Mobile lead prepared for podcast appearance with clear messaging"
-        },
-        {
-            title: "1:1 Oren – SDK Engineering",
-            type: "coaching",
-            duration: "0.5h",
-            participants: "DevRel, Oren (SDK Engineering)",
-            objectives: "Sync on JS SDK examples for ComfyUI guide",
-            outcome: "SDK documentation and examples improved"
+            participants: "DevRel, Mobile Lead, Content Producer",
+            objectives: "Prepare mobile engineering team member for podcast segment on Photoleap AI features",
+            outcome: "Mobile lead prepared for podcast appearance with clear messaging on AI innovations"
         }
     ],
     "2025-10-13": [
@@ -759,21 +823,21 @@ const rawMeetingsData = {
         }
     ],
     "2025-10-19": [
-        {
+                {
             title: "CFP Prep – AI Summit NY",
             type: "strategic",
             duration: "1.0h",
-            participants: "DevRel, CTO (ghost-writer)",
-            objectives: "Draft talk abstract; pick speaker; submit by Nov 3 deadline",
+            participants: "DevRel, CTO",
+            objectives: "Draft talk abstract; select speaker; submit by Nov 3 deadline",
             outcome: "Conference proposal submitted with compelling technical content"
         },
         {
-            title: "1:1 Dana – Mobile Lead",
-            type: "coaching",
-            duration: "0.5h",
-            participants: "DevRel, Dana (Mobile Lead)",
-            objectives: "Explore Photoleap AI-tutorial video outline",
-            outcome: "Mobile development insights captured for content creation"
+            title: "Content Performance Analysis",
+            type: "tactical",
+            duration: "0.75h",
+            participants: "DevRel, Content Analytics, Marketing",
+            objectives: "Analyze October content performance and engagement metrics",
+            outcome: "Data-driven insights for content optimization and strategy refinement"
         }
     ],
     "2025-10-20": [
@@ -846,6 +910,24 @@ const rawMeetingsData = {
             participants: "DevRel, CTO",
             objectives: "End-of-week strategic review and planning",
             outcome: "Clear priorities and strategic direction for next week"
+        }
+    ],
+    "2025-10-30": [
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "DevRel, CTO",
+            objectives: "Month-end strategic review and November preparation",
+            outcome: "October achievements summarized and November priorities set"
+        },
+        {
+            title: "November Content Planning",
+            type: "strategic",
+            duration: "1.0h",
+            participants: "DevRel, Content Team, Engineering SMEs",
+            objectives: "Plan November content focusing on community growth and advocacy initiatives",
+            outcome: "November content calendar aligned with Month 4 tactical objectives"
         }
     ],
     
@@ -932,12 +1014,12 @@ const rawMeetingsData = {
             outcome: "Hackathon successfully launched with strong community participation"
         },
         {
-            title: "1:1 Gal – Video Backend",
-            type: "coaching",
+            title: "Kernel Optimization Article Review",
+            type: "creative",
             duration: "0.5h",
-            participants: "DevRel, Gal (Video Backend)",
-            objectives: "Review kernel-optimization article draft",
-            outcome: "Technical content improved with backend engineering insights"
+            participants: "DevRel, Video Backend Engineer, Technical Writer",
+            objectives: "Review kernel-optimization article draft for technical accuracy",
+            outcome: "Technical article improved with backend engineering insights and ready for publication"
         }
     ],
     "2025-12-15": [
@@ -1188,12 +1270,12 @@ const rawMeetingsData = {
             outcome: "Hackathon mentorship structure established and scheduled"
         },
         {
-            title: "1:1 Oren – SDK Engineering",
-            type: "coaching",
+            title: "ComfyUI SDK Integration Review",
+            type: "creative",
             duration: "0.5h",
-            participants: "DevRel, Oren (SDK Engineering)",
-            objectives: "Sync on JS SDK examples for ComfyUI guide",
-            outcome: "SDK documentation improvements and developer experience enhanced"
+            participants: "DevRel, SDK Engineer, Technical Writer",
+            objectives: "Review JS SDK examples for ComfyUI integration guide",
+            outcome: "SDK documentation enhanced with practical ComfyUI integration examples"
         }
     ],
     "2025-11-03": [
@@ -1350,12 +1432,12 @@ const rawMeetingsData = {
             outcome: "Visual content strategy aligned with technical blog requirements"
         },
         {
-            title: "1:1 Nitzan – AI Research",
-            type: "coaching",
+            title: "LoRA Fine-tuning Blog Review",
+            type: "creative",
             duration: "0.5h",
-            participants: "DevRel, Nitzan (AI Research)",
-            objectives: "Review LoRA fine-tune blog draft & research roadmap",
-            outcome: "Research insights captured for developer content"
+            participants: "DevRel, AI Research Lead, Technical Writer",
+            objectives: "Review LoRA fine-tune blog draft and validate technical accuracy",
+            outcome: "Technical blog post ready for publication with accurate research insights"
         }
     ],
     "2025-10-06": [
@@ -1402,12 +1484,12 @@ const rawMeetingsData = {
     ],
     "2025-10-07": [
         {
-            title: "LinkedIn Influencer Brief – @AIIn30Sec",
+            title: "LinkedIn Creator Collaboration Planning",
             type: "influencer",
             duration: "0.75h",
             participants: "DevRel, Social Media Manager, Content Creator",
-            objectives: "Scope 3-reel micro-series about LTX Studio",
-            outcome: "Influencer collaboration framework and content calendar established"
+            objectives: "Scope 3-reel micro-series about LTX Studio for LinkedIn engagement",
+            outcome: "Creator collaboration framework and content calendar established for Month 3-4 engagement focus"
         },
         {
             title: "Weekly Product Sync",
