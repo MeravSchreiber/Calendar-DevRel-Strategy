@@ -136,7 +136,7 @@ body {
 .legend-color.university { background: #38b2ac; }
 .legend-color.startup { background: #ed64a6; }
 .legend-color.influencer { background: #fbb6ce; }
-.legend-color.coaching { background: #bee3f8; }
+
 
 /* Calendar Styles */
 .calendar-container {
@@ -230,7 +230,7 @@ body {
 .meeting.university { background: #38b2ac; color: #fff; font-weight: 600; }
 .meeting.startup { background: #ed64a6; color: #fff; font-weight: 600; }
 .meeting.influencer { background: #fbb6ce; color: #333; font-weight: 600; }
-.meeting.coaching { background: #bee3f8; color: #333; font-weight: 600; }
+
 
 .stats-panel {
     display: grid;

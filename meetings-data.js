@@ -1,5 +1,15 @@
 // DevRel Manager Onboarding Calendar Data
 const rawMeetingsData = {
+    "2025-08-01": [
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "All stakeholders",
+            objectives: "Weekly strategic alignment and progress review",
+            outcome: "Team alignment and clear priorities for next week"
+        }
+    ],
     "2025-08-03": [
         {
             title: "HR Orientation & Office Setup",
@@ -74,11 +84,11 @@ const rawMeetingsData = {
             outcome: "Technical familiarity with LTXV-13B internals (model capabilities, how to run/fine-tune), preparing DevRel to support developer questions"
         },
         {
-            title: "Week 1 Wrap-Up Checkpoint",
+            title: "Weekly Checkpoint",
             type: "strategic",
             duration: "0.5h",
-            participants: "CTO (or assigned mentor), DevRel",
-            objectives: "Brief sync with CTO to recap week1 learnings and outline next week's focus",
+            participants: "All stakeholders",
+            objectives: "Brief sync to recap week1 learnings and outline next week's focus",
             outcome: "Ensure any onboarding gaps are addressed; confirm Week 2 plan (start of recurring meetings and deeper project work)"
         }
     ],
@@ -170,6 +180,14 @@ const rawMeetingsData = {
             participants: "Tech Writer, Eng Lead, DevRel",
             objectives: "Review initial doc outlines or drafts from Tuesday's planning with engineering feedback",
             outcome: "Validation that documentation outlines are technically accurate and comprehensive; ready to proceed with full drafting"
+        },
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "All stakeholders",
+            objectives: "Weekly strategic alignment and progress review",
+            outcome: "Team alignment and clear priorities for next week"
         }
     ],
 
@@ -235,6 +253,16 @@ const rawMeetingsData = {
             participants: "Tech Writer (docs), Engineer author of blog, DevRel",
             objectives: "Working session to check progress on docs and content",
             outcome: "Course-correction on content: any feedback incorporated early"
+        }
+    ],
+    "2025-08-22": [
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "All stakeholders",
+            objectives: "Weekly strategic alignment and progress review",
+            outcome: "Team alignment and clear priorities for next week"
         }
     ],
     "2025-08-24": [
@@ -319,6 +347,16 @@ const rawMeetingsData = {
             outcome: "Bugs or UX issues in community platforms are identified and fixed before external launch"
         }
     ],
+    "2025-08-29": [
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "All stakeholders",
+            objectives: "Weekly strategic alignment and progress review",
+            outcome: "Team alignment and clear priorities for next week"
+        }
+    ],
     "2025-08-31": [
         {
             title: "Community Support Plan Meeting",
@@ -391,6 +429,16 @@ const rawMeetingsData = {
             participants: "DevRel, Marketing, IT, Content Team",
             objectives: "Final preparation and staging for community launch on Monday",
             outcome: "Everything staged and ready for launch Monday morning"
+        }
+    ],
+    "2025-09-05": [
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "All stakeholders",
+            objectives: "Weekly strategic alignment and progress review",
+            outcome: "Team alignment and clear priorities for next week"
         }
     ],
     "2025-09-07": [
@@ -475,6 +523,16 @@ const rawMeetingsData = {
             outcome: "Smooth coordination plan for launch day, reducing chance of any step being missed"
         }
     ],
+    "2025-09-12": [
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "All stakeholders",
+            objectives: "Weekly strategic alignment and progress review",
+            outcome: "Team alignment and clear priorities for next week"
+        }
+    ],
 
     "2025-09-15": [
         {
@@ -514,6 +572,16 @@ const rawMeetingsData = {
             participants: "DevRel, Eng, IT, Marketing, Support, Legal",
             objectives: "Final full team meeting before launch day",
             outcome: "All stakeholders give a final 'thumbs up.' Everyone is set for launch after the weekend"
+        }
+    ],
+    "2025-09-19": [
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "All stakeholders",
+            objectives: "Weekly strategic alignment and progress review",
+            outcome: "Team alignment and clear priorities for next week"
         }
     ],
     "2025-09-21": [
@@ -598,6 +666,16 @@ const rawMeetingsData = {
             outcome: "Team motivation sustained post-launch. Everyone understands this is an evolving program"
         }
     ],
+    "2025-09-26": [
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "All stakeholders",
+            objectives: "Weekly strategic alignment and progress review",
+            outcome: "Team alignment and clear priorities for next week"
+        }
+    ],
     "2025-09-28": [
         {
             title: "Metrics Review & OKR Planning",
@@ -677,7 +755,7 @@ const rawMeetingsData = {
             title: "Weekly Checkpoint",
             type: "strategic",
             duration: "0.5h",
-            participants: "DevRel, CTO",
+            participants: "All stakeholders",
             objectives: "October kickoff review and Month 3-4 tactical alignment confirmation",
             outcome: "Strategic alignment on content & engagement priorities for October established"
         },
@@ -809,7 +887,7 @@ const rawMeetingsData = {
             title: "Weekly Checkpoint",
             type: "strategic",
             duration: "0.5h",
-            participants: "DevRel, CTO",
+            participants: "All stakeholders",
             objectives: "End-of-week review and next week planning",
             outcome: "Strategic alignment and priority setting"
         },
@@ -907,7 +985,7 @@ const rawMeetingsData = {
             title: "Weekly Checkpoint",
             type: "strategic",
             duration: "0.5h",
-            participants: "DevRel, CTO",
+            participants: "All stakeholders",
             objectives: "End-of-week strategic review and planning",
             outcome: "Clear priorities and strategic direction for next week"
         }
@@ -917,7 +995,7 @@ const rawMeetingsData = {
             title: "Weekly Checkpoint",
             type: "strategic",
             duration: "0.5h",
-            participants: "DevRel, CTO",
+            participants: "All stakeholders",
             objectives: "Month-end strategic review and November preparation",
             outcome: "October achievements summarized and November priorities set"
         },
@@ -928,6 +1006,16 @@ const rawMeetingsData = {
             participants: "DevRel, Content Team, Engineering SMEs",
             objectives: "Plan November content focusing on community growth and advocacy initiatives",
             outcome: "November content calendar aligned with Month 4 tactical objectives"
+        }
+    ],
+    "2025-10-31": [
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "All stakeholders",
+            objectives: "Weekly strategic alignment and progress review",
+            outcome: "Team alignment and clear priorities for next week"
         }
     ],
     
@@ -999,9 +1087,49 @@ const rawMeetingsData = {
             title: "Weekly Checkpoint",
             type: "strategic",
             duration: "0.5h",
-            participants: "DevRel, CTO",
+            participants: "All stakeholders",
             objectives: "Weekly review and hackathon preparation status",
             outcome: "Hackathon readiness confirmed and strategic alignment maintained"
+        }
+    ],
+    "2025-12-05": [
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "All stakeholders",
+            objectives: "Weekly strategic alignment and progress review",
+            outcome: "Team alignment and clear priorities for next week"
+        }
+    ],
+    "2025-12-12": [
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "All stakeholders",
+            objectives: "Weekly strategic alignment and progress review",
+            outcome: "Team alignment and clear priorities for next week"
+        }
+    ],
+    "2025-12-19": [
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "All stakeholders",
+            objectives: "Weekly strategic alignment and progress review",
+            outcome: "Team alignment and clear priorities for next week"
+        }
+    ],
+    "2025-12-26": [
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "All stakeholders",
+            objectives: "Weekly strategic alignment and progress review",
+            outcome: "Team alignment and clear priorities for next week"
         }
     ],
     "2025-12-14": [
@@ -1177,7 +1305,7 @@ const rawMeetingsData = {
             title: "Weekly Checkpoint",
             type: "strategic",
             duration: "0.5h",
-            participants: "DevRel, CTO",
+            participants: "All stakeholders",
             objectives: "First week of 2026 review and strategic alignment confirmation",
             outcome: "2026 strategic direction confirmed and immediate priorities set"
         },
@@ -1188,6 +1316,46 @@ const rawMeetingsData = {
             participants: "DevRel, Community Champions, Developer Advocates",
             objectives: "Evaluate 2025 champion program and plan 2026 expansion",
             outcome: "Enhanced community champion program for broader developer reach"
+        }
+    ],
+    "2026-01-02": [
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "All stakeholders",
+            objectives: "Weekly strategic alignment and progress review",
+            outcome: "Team alignment and clear priorities for next week"
+        }
+    ],
+    "2026-01-16": [
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "All stakeholders",
+            objectives: "Weekly strategic alignment and progress review",
+            outcome: "Team alignment and clear priorities for next week"
+        }
+    ],
+    "2026-01-23": [
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "All stakeholders",
+            objectives: "Weekly strategic alignment and progress review",
+            outcome: "Team alignment and clear priorities for next week"
+        }
+    ],
+    "2026-01-30": [
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "All stakeholders",
+            objectives: "Weekly strategic alignment and progress review",
+            outcome: "Team alignment and clear priorities for next week"
         }
     ],
     "2026-01-25": [
@@ -1346,6 +1514,36 @@ const rawMeetingsData = {
             outcome: "High-quality technical content ready for publication"
         }
     ],
+    "2025-11-14": [
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "All stakeholders",
+            objectives: "Weekly strategic alignment and progress review",
+            outcome: "Team alignment and clear priorities for next week"
+        }
+    ],
+    "2025-11-21": [
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "All stakeholders",
+            objectives: "Weekly strategic alignment and progress review",
+            outcome: "Team alignment and clear priorities for next week"
+        }
+    ],
+    "2025-11-28": [
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "All stakeholders",
+            objectives: "Weekly strategic alignment and progress review",
+            outcome: "Team alignment and clear priorities for next week"
+        }
+    ],
     "2025-11-05": [
         {
             title: "Weekly Marketing/Content Sync",
@@ -1377,9 +1575,19 @@ const rawMeetingsData = {
             title: "Weekly Checkpoint",
             type: "strategic",
             duration: "0.5h",
-            participants: "DevRel, CTO",
+            participants: "All stakeholders",
             objectives: "Weekly strategic review and obstacle removal",
             outcome: "Clear direction and support for upcoming initiatives"
+        }
+    ],
+    "2025-11-07": [
+        {
+            title: "Weekly Checkpoint",
+            type: "strategic",
+            duration: "0.5h",
+            participants: "All stakeholders",
+            objectives: "Weekly strategic alignment and progress review",
+            outcome: "Team alignment and clear priorities for next week"
         }
     ],
     "2025-10-05": [
@@ -1619,7 +1827,7 @@ const rawMeetingsData = {
             title: "Weekly Checkpoint",
             type: "strategic",
             duration: "0.5h",
-            participants: "DevRel, CTO",
+            participants: "All stakeholders",
             objectives: "End-of-week review: progress, blockers, next week priorities",
             outcome: "Clear priorities and any strategic adjustments for next week"
         }
