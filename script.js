@@ -46,7 +46,11 @@ function enhanceMeetingsData(meetingsData) {
     const ctoSyncTitle = "Bi-Weekly CTO Sync";
     const allSundays = [
         ...getSundays(2025, 7), // August
-        ...getSundays(2025, 8)  // September
+        ...getSundays(2025, 8), // September
+        ...getSundays(2025, 9), // October
+        ...getSundays(2025, 10), // November
+        ...getSundays(2025, 11), // December
+        ...getSundays(2026, 0)  // January 2026
     ];
     
     console.log("DEBUG: All Sundays found:", allSundays.map(m => m.toISOString().split('T')[0]));
@@ -109,7 +113,14 @@ function enhanceMeetingsData(meetingsData) {
         objectives: "Bi-weekly check-in on HR and branding topics, onboarding, and employer brand initiatives.",
         outcome: "Alignment on HR/branding and DevRel support."
     };
-    const tuesdays = [...getTuesdays(2025, 7), ...getTuesdays(2025, 8)];
+    const tuesdays = [
+        ...getTuesdays(2025, 7), // August
+        ...getTuesdays(2025, 8), // September
+        ...getTuesdays(2025, 9), // October
+        ...getTuesdays(2025, 10), // November
+        ...getTuesdays(2025, 11), // December
+        ...getTuesdays(2026, 0)  // January 2026
+    ];
     tuesdays.forEach((date, i) => {
         if (i % 2 === 0) {
             addMeeting(date.toISOString().split('T')[0], { ...hrBrandingSync });
