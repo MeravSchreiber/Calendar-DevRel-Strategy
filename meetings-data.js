@@ -1166,6 +1166,14 @@ const rawMeetingsData = {
     ],
     "2025-10-05": [
         {
+            title: "TAU Career-Services Intro",
+            type: "university",
+            duration: "0.75h",
+            participants: "DevRel, TAU Career Services",
+            objectives: "Secure Oct-Nov on-campus 'AI-video workshop' slot",
+            outcome: "University partnership established for campus events"
+        },
+        {
             title: "Content Editorial Stand-up",
             type: "recurring",
             duration: "0.5h",
@@ -1174,12 +1182,36 @@ const rawMeetingsData = {
             outcome: "Clear content priorities and deliverables for the week"
         },
         {
+            title: "Podcast Landscape Mapping",
+            type: "strategic",
+            duration: "1.0h",
+            participants: "DevRel, Marketing, Content Strategy",
+            objectives: "Finalise long-list of 15 gen-AI podcasts; rank by reach & relevance",
+            outcome: "Strategic podcast outreach roadmap with prioritized targets"
+        },
+        {
             title: "Lightning-Talk Rehearsal",
             type: "creative",
             duration: "1.0h",
             participants: "DevRel, volunteer engineers",
             objectives: "1st-Sunday monthly: dry-run 5-min talks for upcoming meetups",
             outcome: "Polished presentations ready for community events"
+        },
+        {
+            title: "Meetup Venue Shortlist Review",
+            type: "tactical",
+            duration: "0.75h",
+            participants: "DevRel, Event Coordinator, Finance",
+            objectives: "Decide top 3 Tel-Aviv venues (budget, A/V) for Nov meetup",
+            outcome: "Venue options validated with cost and technical requirements"
+        },
+        {
+            title: "Fine-Tuning Blog Graphics Brief",
+            type: "creative",
+            duration: "1.0h",
+            participants: "DevRel, Graphic Designer, Technical Writer",
+            objectives: "Designer gets refs for diagrams + hero image",
+            outcome: "Visual content strategy aligned with technical blog requirements"
         },
         {
             title: "1:1 Nitzan – AI Research",
@@ -1200,15 +1232,47 @@ const rawMeetingsData = {
             outcome: "CTO updated on community growth and strategic initiatives"
         },
         {
+            title: "Podcast Host Outreach Sprint #1",
+            type: "tactical",
+            duration: "0.75h",
+            participants: "DevRel, Content Team, Community Manager",
+            objectives: "Send intro mails to top 5 podcast hosts; assign follow-up owners",
+            outcome: "Initial podcast outreach campaign launched with clear ownership"
+        },
+        {
             title: "Developer Onboarding Analysis",
             type: "tactical",
             duration: "1.0h",
             participants: "DevRel, Data Analyst, UX Designer",
             objectives: "Review new developer signup flow and identify friction points",
             outcome: "Optimized onboarding experience with reduced drop-off"
+        },
+        {
+            title: "Hackathon Sponsorship Brainstorm",
+            type: "strategic",
+            duration: "1.0h",
+            participants: "DevRel, Marketing, Business Development",
+            objectives: "Identify 5 potential prize sponsors (GPU, cloud credits)",
+            outcome: "Sponsor prospect list with contact strategy and value propositions"
+        },
+        {
+            title: "Community Moderator Training I",
+            type: "tactical",
+            duration: "0.75h",
+            participants: "DevRel, Community Moderators, Legal",
+            objectives: "Walk through Discord mod dashboard; escalation rules",
+            outcome: "Community moderators trained on tools and escalation procedures"
         }
     ],
     "2025-10-07": [
+        {
+            title: "LinkedIn Influencer Brief – @AIIn30Sec",
+            type: "influencer",
+            duration: "0.75h",
+            participants: "DevRel, Social Media Manager, Content Creator",
+            objectives: "Scope 3-reel micro-series about LTX Studio",
+            outcome: "Influencer collaboration framework and content calendar established"
+        },
         {
             title: "Weekly Product Sync",
             type: "recurring",
@@ -1218,12 +1282,36 @@ const rawMeetingsData = {
             outcome: "Aligned messaging and documentation needs"
         },
         {
+            title: "Internal Podcast Prep – Facetune Eng",
+            type: "creative",
+            duration: "0.5h",
+            participants: "DevRel, Facetune Engineer, Audio Producer",
+            objectives: "Brief engineer on talking points & recording tech check",
+            outcome: "Engineer prepared for podcast recording with clear messaging"
+        },
+        {
             title: "Community Moderation Review",
             type: "tactical",
             duration: "1.0h",
             participants: "DevRel, Community Moderators, Legal",
             objectives: "Review community guidelines effectiveness and edge cases",
             outcome: "Updated moderation policies and escalation procedures"
+        },
+        {
+            title: "Meetup Speaker Outreach – Academia",
+            type: "tactical",
+            duration: "0.75h",
+            participants: "DevRel, Academic Relations, Event Coordinator",
+            objectives: "Email TAU & Technion labs re: flash talks at Nov meetup",
+            outcome: "Academic speakers confirmed for technical presentation slots"
+        },
+        {
+            title: "Content Kanban Grooming",
+            type: "tactical",
+            duration: "0.75h",
+            participants: "DevRel, Content Team, Project Manager",
+            objectives: "Move Oct blog/video cards to 'in-progress', assign reviewers",
+            outcome: "Content pipeline optimized with clear ownership and timelines"
         }
     ],
     "2025-10-08": [
@@ -1236,12 +1324,36 @@ const rawMeetingsData = {
             outcome: "Coordinated content strategy and promotional activities"
         },
         {
+            title: "World Summit AI Breakfast Brief",
+            type: "external",
+            duration: "0.5h",
+            participants: "DevRel, Marketing, Social Media Manager",
+            objectives: "Sync conference live-tweet plan before heading to venue",
+            outcome: "Conference social media strategy finalized and coordinated"
+        },
+        {
             title: "World Summit AI 2025 Prep",
             type: "external",
             duration: "1.5h",
             participants: "DevRel, Marketing, Travel Coordinator",
             objectives: "Final preparations for Amsterdam conference attendance",
             outcome: "Conference logistics confirmed and networking strategy set"
+        },
+        {
+            title: "Partner Demo Walk-through (at WSAI booth)",
+            type: "external",
+            duration: "0.5h",
+            participants: "DevRel, BD Team, Product Demo Specialist",
+            objectives: "Rehearse on-booth LTX video demo with BD team",
+            outcome: "Booth demo polished and BD team aligned on key messages"
+        },
+        {
+            title: "Podcast Intro Call – 'Practical AI' host",
+            type: "external",
+            duration: "0.5h",
+            participants: "DevRel, Practical AI Host",
+            objectives: "Pitch November episode; lock tentative recording slot",
+            outcome: "Podcast recording scheduled with clear episode scope"
         }
     ],
     "2025-10-09": [
