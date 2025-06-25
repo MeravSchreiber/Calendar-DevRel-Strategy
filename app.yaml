@@ -1,0 +1,36 @@
+runtime: python312
+
+handlers:
+# Serve CSS files
+- url: /styles\.css
+  static_files: styles.css
+  upload: styles\.css
+  mime_type: text/css
+
+# Serve JS files
+- url: /script\.js
+  static_files: script.js
+  upload: script\.js
+  mime_type: application/javascript
+
+- url: /meetings-data\.js
+  static_files: meetings-data.js
+  upload: meetings-data\.js
+  mime_type: application/javascript
+
+# Serve main HTML file for root
+- url: /
+  static_files: index.html
+  upload: index\.html
+  mime_type: text/html
+
+# Serve any other static files
+- url: /(.+)
+  static_files: \1
+  upload: (.+)
+
+# Security headers for better security
+env_variables:
+  # Optional: Add security headers
+  X_FRAME_OPTIONS: "DENY"
+  X_CONTENT_TYPE_OPTIONS: "nosniff" 
