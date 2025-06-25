@@ -646,6 +646,38 @@ const rawMeetingsData = {
             outcome: "Challenge framework established with clear participation incentives"
         },
         {
+            title: "Technion CS Faculty MoU Kick-off",
+            type: "university",
+            duration: "0.75h",
+            participants: "DevRel, Technion Faculty, Legal",
+            objectives: "Draft joint research grant outline",
+            outcome: "University research partnership framework established"
+        },
+        {
+            title: "Creator→Coder Challenge Asset Review",
+            type: "creative",
+            duration: "0.75h",
+            participants: "DevRel, Graphic Designer, Marketing",
+            objectives: "Approve promo visuals & challenge landing-page copy",
+            outcome: "Challenge assets approved and ready for launch"
+        },
+        {
+            title: "Podcast Host Outreach Sprint #2",
+            type: "tactical",
+            duration: "0.75h",
+            participants: "DevRel, Content Team, International Relations",
+            objectives: "Send pitches to EU-based podcast list",
+            outcome: "European podcast outreach campaign launched"
+        },
+        {
+            title: "Internal Guest Brief – Mobile AI Lead",
+            type: "creative",
+            duration: "0.5h",
+            participants: "DevRel, Dana (Mobile Lead), Content Producer",
+            objectives: "Prep Dana for podcast segment on Photoleap",
+            outcome: "Mobile lead prepared for podcast appearance with clear messaging"
+        },
+        {
             title: "1:1 Oren – SDK Engineering",
             type: "coaching",
             duration: "0.5h",
@@ -948,6 +980,14 @@ const rawMeetingsData = {
     // JANUARY 2026 - Showcase & OSS Momentum
     "2026-01-05": [
         {
+            title: "TAU Internship Interviews (round-robin)",
+            type: "university",
+            duration: "0.75h",
+            participants: "DevRel, HR, Engineering Managers",
+            objectives: "Screen 6 candidates for Feb start",
+            outcome: "Qualified intern candidates selected for 2026 program"
+        },
+        {
             title: "Content Editorial Stand-up",
             type: "recurring",
             duration: "0.5h",
@@ -956,12 +996,44 @@ const rawMeetingsData = {
             outcome: "January content priorities and 2026 strategic themes established"
         },
         {
+            title: "TikTok Reel Storyboard Review – Collab #2",
+            type: "influencer",
+            duration: "0.75h",
+            participants: "DevRel, Creative Director, TikTok Creator",
+            objectives: "Approve script for 'Facetune AI secrets' reel",
+            outcome: "Second influencer collaboration content approved for production"
+        },
+        {
             title: "Lightning-Talk Rehearsal",
             type: "creative",
             duration: "1.0h",
             participants: "DevRel, volunteer engineers",
             objectives: "First-Sunday monthly: prep talks for Q1 meetups",
             outcome: "Q1 technical presentations ready for community events"
+        },
+        {
+            title: "Post-Holiday Community Pulse Check",
+            type: "tactical",
+            duration: "0.75h",
+            participants: "DevRel, Community Manager, Data Analyst",
+            objectives: "Review Discord stats after break; set January goals",
+            outcome: "Community engagement strategy refined for new year"
+        },
+        {
+            title: "Hackathon Prize Fulfilment Sync",
+            type: "tactical",
+            duration: "0.75h",
+            participants: "DevRel, Operations, Shipping Coordinator",
+            objectives: "Coordinate shipping GPU & swag to winners",
+            outcome: "Hackathon prizes distributed to winners efficiently"
+        },
+        {
+            title: "Podcast Host Outreach Sprint #5",
+            type: "tactical",
+            duration: "0.75h",
+            participants: "DevRel, Content Strategy, Podcast Network Contacts",
+            objectives: "Pitch Feb recordings (focus on Creator Economy pods)",
+            outcome: "Q1 podcast pipeline established with creator-focused content"
         }
     ],
     "2026-01-06": [
@@ -1076,12 +1148,44 @@ const rawMeetingsData = {
     // NOVEMBER 2025 - Content Roll-out & AMA Engagement
     "2025-11-02": [
         {
+            title: "Ben-Gurion Univ Internship Planning",
+            type: "university",
+            duration: "0.75h",
+            participants: "DevRel, BGU Career Services, HR",
+            objectives: "Reserve 3 winter-term intern slots",
+            outcome: "University internship program established with clear pipeline"
+        },
+        {
             title: "Content Editorial Stand-up",
             type: "recurring",
             duration: "0.5h",
             participants: "DevRel, Content Manager",
             objectives: "Weekly content planning and pipeline review",
             outcome: "Content priorities and deliverables aligned"
+        },
+        {
+            title: "Meetup Talk Dry-Run – Speaker #1",
+            type: "creative",
+            duration: "0.75h",
+            participants: "DevRel, Guest Speaker, Event Producer",
+            objectives: "Rehearse lightning talk, give feedback",
+            outcome: "Speaker prepared with polished presentation"
+        },
+        {
+            title: "Podcast Recording – 'Practical AI'",
+            type: "external",
+            duration: "0.75h",
+            participants: "DevRel, Practical AI Host, Audio Engineer",
+            objectives: "Record 30-min episode on ethical data",
+            outcome: "High-quality podcast content created on ethical AI practices"
+        },
+        {
+            title: "Hackathon Mentor Roster Call",
+            type: "tactical",
+            duration: "0.75h",
+            participants: "DevRel, Engineering Mentors, Event Coordinator",
+            objectives: "Confirm 8 mentors; schedule office-hours slots",
+            outcome: "Hackathon mentorship structure established and scheduled"
         },
         {
             title: "1:1 Oren – SDK Engineering",
@@ -1094,6 +1198,14 @@ const rawMeetingsData = {
     ],
     "2025-11-03": [
         {
+            title: "AWS Activate Credits Sync",
+            type: "startup",
+            duration: "0.75h",
+            participants: "DevRel, AWS Partner Manager, Finance",
+            objectives: "Confirm $100k credit bundle for hackathon prizes",
+            outcome: "Cloud credits secured for developer incentives"
+        },
+        {
             title: "Bi-Weekly CTO Sync",
             type: "recurring",
             duration: "0.5h",
@@ -1102,12 +1214,36 @@ const rawMeetingsData = {
             outcome: "Executive alignment on DevRel priorities and resource allocation"
         },
         {
+            title: "Podcast Editing Review (Rough Cut)",
+            type: "creative",
+            duration: "0.75h",
+            participants: "DevRel, Audio Editor, Content Quality Manager",
+            objectives: "Mark edits / sound fixes before final mix",
+            outcome: "Podcast quality assured and ready for final production"
+        },
+        {
             title: "Community Growth Analysis",
             type: "tactical",
             duration: "1.0h",
             participants: "DevRel, Data Analyst, Community Manager",
             objectives: "Analyze community growth patterns and engagement metrics",
             outcome: "Data-driven community strategy adjustments"
+        },
+        {
+            title: "Community Metrics Deep-Dive (Oct)",
+            type: "strategic",
+            duration: "0.75h",
+            participants: "DevRel, Data Analyst, Community Manager",
+            objectives: "Analyse DAU/MAU, churn; set November targets",
+            outcome: "Data-driven community strategy with clear growth targets"
+        },
+        {
+            title: "Blog Publication QA (LoRA post)",
+            type: "tactical",
+            duration: "0.75h",
+            participants: "DevRel, Technical Writer, SEO Specialist",
+            objectives: "Final proof; schedule publish for Thu",
+            outcome: "Technical content quality-assured and scheduled for publication"
         }
     ],
     "2025-11-04": [
@@ -1364,6 +1500,38 @@ const rawMeetingsData = {
             participants: "DevRel team",
             objectives: "Weekly team alignment and progress updates",
             outcome: "Team coordination and issue resolution"
+        },
+        {
+            title: "Techstars Creative TLV Scoping Call",
+            type: "startup",
+            duration: "0.75h",
+            participants: "DevRel, Techstars Program Manager",
+            objectives: "Explore slot in Jan 26 cohort + sponsor perks",
+            outcome: "Startup accelerator partnership framework established"
+        },
+        {
+            title: "Post-Conference Leads Triage",
+            type: "tactical",
+            duration: "1.0h",
+            participants: "DevRel, Sales, Marketing Operations",
+            objectives: "Tag hot leads, create follow-up tasks in CRM",
+            outcome: "Conference leads properly categorized and assigned for follow-up"
+        },
+        {
+            title: "Video Tutorial Script Table-Read",
+            type: "creative",
+            duration: "1.0h",
+            participants: "DevRel, Technical Writer, Video Producer, Engineering SME",
+            objectives: "Read-through 'ComfyUI + LTX' tutorial; collect dev feedback",
+            outcome: "Tutorial script refined with technical accuracy and clarity"
+        },
+        {
+            title: "Meetup Eventbrite Page Setup",
+            type: "tactical",
+            duration: "0.5h",
+            participants: "DevRel, Event Coordinator, Marketing",
+            objectives: "Draft event description, ticket tiers; assign promo deadlines",
+            outcome: "Meetup event page live with registration and promotional timeline"
         },
         {
             title: "Weekly Checkpoint",
