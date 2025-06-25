@@ -1,0 +1,33 @@
+{
+  "name": "devrel-onboarding-calendar",
+  "version": "1.0.0",
+  "description": "Interactive calendar for Lightricks DevRel Manager onboarding schedule (August-September 2025)",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "serve": "npx http-server -p 8000 -o",
+    "dev": "npx live-server --port=8000 --open=/"
+  },
+  "keywords": [
+    "calendar",
+    "devrel",
+    "onboarding",
+    "lightricks",
+    "interactive",
+    "meetings"
+  ],
+  "author": "DevRel Strategy Team",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/devrel-onboarding-calendar"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/devrel-onboarding-calendar/issues"
+  },
+  "homepage": "https://github.com/your-org/devrel-onboarding-calendar#readme"
+} 

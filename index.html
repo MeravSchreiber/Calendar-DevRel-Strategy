@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevRel Manager Onboarding Calendar - Lightricks</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="title">
+                        <h1>DevRel Manager Onboarding</h1>
+                        <p>Lightricks - August-September 2025</p>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button id="prevMonth" class="nav-btn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <h2 id="currentMonth">August 2025</h2>
+                    <button id="nextMonth" class="nav-btn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="legend">
+            <div class="legend-item">
+                <span class="legend-color strategic"></span>
+                <span>Strategic</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color tactical"></span>
+                <span>Tactical</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color creative"></span>
+                <span>Creative</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color external"></span>
+                <span>External</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color recurring"></span>
+                <span>Recurring</span>
+            </div>
+        </div>
+
+        <div class="calendar-container">
+            <div class="weekdays">
+                <div class="weekday">Sun</div>
+                <div class="weekday">Mon</div>
+                <div class="weekday">Tue</div>
+                <div class="weekday">Wed</div>
+                <div class="weekday">Thu</div>
+                <div class="weekday">Fri</div>
+                <div class="weekday">Sat</div>
+            </div>
+            <div id="calendar" class="calendar"></div>
+        </div>
+
+        <div id="meetingModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Meeting Details</h3>
+                    <button class="close-btn" id="closeModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="meeting-info">
+                        <div class="info-row">
+                            <strong>Date:</strong>
+                            <span id="modalDate"></span>
+                        </div>
+                        <div class="info-row">
+                            <strong>Type:</strong>
+                            <span id="modalType"></span>
+                        </div>
+                        <div class="info-row">
+                            <strong>Duration:</strong>
+                            <span id="modalDuration"></span>
+                        </div>
+                        <div class="info-row">
+                            <strong>Participants:</strong>
+                            <span id="modalParticipants"></span>
+                        </div>
+                        <div class="info-row">
+                            <strong>Objectives:</strong>
+                            <p id="modalObjectives"></p>
+                        </div>
+                        <div class="info-row">
+                            <strong>Outcome Goal:</strong>
+                            <p id="modalOutcome"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-panel">
+            <div class="stat-card">
+                <div class="stat-number" id="totalMeetings">0</div>
+                <div class="stat-label">Total Meetings</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalHours">0</div>
+                <div class="stat-label">Total Hours</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="externalEvents">0</div>
+                <div class="stat-label">External Events</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="recurringMeetings">0</div>
+                <div class="stat-label">Recurring Meetings</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="meetings-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html> 

@@ -1,0 +1,24 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Project Context
+
+## Background
+- **User Role**: Project Manager (not a developer)
+- **Project Purpose**: DevRel role hiring project for Lightricks
+- **Project Type**: Calendar application for DevRel strategy
+
+## Project Structure
+- Main entry point: [index.html](mdc:index.html)
+- Styling: [styles.css](mdc:styles.css) 
+- JavaScript functionality: [script.js](mdc:script.js)
+- Dependencies: [package.json](mdc:package.json)
+- Documentation: [README.md](mdc:README.md)
+
+## Key Notes
+- Keep explanations simple and non-technical when possible
+- Focus on functionality and user experience over technical implementation details
+- This is a demonstration project for a DevRel position application
+- Everytime you make a working change, commit to git.
