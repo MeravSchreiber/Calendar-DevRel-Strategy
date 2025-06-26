@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategic DevRel Plan - Lightricks Assignment</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+            scroll-padding-top: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* Sticky Table of Contents */
+        .toc {
+            position: sticky;
+            top: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+        }
+
+        .toc h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-item {
+            margin-bottom: 8px;
+        }
+
+        .toc-link {
+            display: block;
+            padding: 8px 12px;
+            color: #666;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .toc-link:hover {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            border-left-color: #667eea;
+        }
+
+        .toc-link.active {
+            background: rgba(102, 126, 234, 0.15);
+            color: #667eea;
+            border-left-color: #667eea;
+            font-weight: 500;
+        }
+
+        .toc-subsection {
+            margin-left: 16px;
+            font-size: 0.85rem;
+        }
+
+        /* Back to Home Button */
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .back-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Main Content */
+        .content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .content h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #333;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Accordion Sections */
+        .accordion-section {
+            margin-bottom: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .accordion-header {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .accordion-header:hover {
+            background: linear-gradient(135deg, #e9ecef, #dee2e6);
+        }
+
+        .accordion-header.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .accordion-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .accordion-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-header.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            background: white;
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+        }
+
+        .accordion-content.active {
+            max-height: none;
+            padding: 30px 25px;
+            opacity: 1;
+        }
+
+        .accordion-content h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 25px 0 15px 0;
+            color: #333;
+        }
+
+        .accordion-content h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 20px 0 10px 0;
+            color: #555;
+        }
+
+        .accordion-content p {
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .accordion-content ul {
+            margin: 15px 0 15px 20px;
+            color: #666;
+        }
+
+        .accordion-content li {
+            margin-bottom: 8px;
+        }
+
+        .accordion-content strong {
+            color: #333;
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 250px 1fr;
+                gap: 30px;
+            }
+            
+            .content {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .toc {
+                position: static;
+                order: 2;
+                max-height: none;
+            }
+            
+            .content {
+                padding: 25px;
+                order: 1;
+            }
+            
+            .content h1 {
+                font-size: 2rem;
+            }
+            
+            .accordion-title {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 10px;
+            }
+            
+            .toc {
+                padding: 20px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .content h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sticky Table of Contents -->
+        <nav class="toc">
+            <a href="index.html" class="back-home">← Back to Home</a>
+            <h3>Table of Contents</h3>
+            <ul class="toc-list">
+                <li class="toc-item">
+                    <a href="#section-1" class="toc-link">1. Strategic Approach</a>
+                </li>
+                <li class="toc-item">
+                    <a href="#section-2" class="toc-link">2. Key Initiatives</a>
+                    <ul class="toc-list">
+                        <li class="toc-item toc-subsection">
+                            <a href="#section-2-1" class="toc-link">2.1. AI Tech Blog</a>
+                        </li>
+                        <li class="toc-item toc-subsection">
+                            <a href="#section-2-2" class="toc-link">2.2. Internal Advocacy</a>
+                        </li>
+                        <li class="toc-item toc-subsection">
+                            <a href="#section-2-3" class="toc-link">2.3. Developer Community</a>
+                        </li>
+                        <li class="toc-item toc-subsection">
+                            <a href="#section-2-4" class="toc-link">2.4. Social Media</a>
+                        </li>
+                        <li class="toc-item toc-subsection">
+                            <a href="#section-2-5" class="toc-link">2.5. Tech Podcasts</a>
+                        </li>
+                        <li class="toc-item toc-subsection">
+                            <a href="#section-2-6" class="toc-link">2.6. Academic Partnerships</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="toc-item">
+                    <a href="#section-3" class="toc-link">3. 6-Month Tactical Plan</a>
+                    <ul class="toc-list">
+                        <li class="toc-item toc-subsection">
+                            <a href="#section-3-1" class="toc-link">Month 1-2: Foundation</a>
+                        </li>
+                        <li class="toc-item toc-subsection">
+                            <a href="#section-3-2" class="toc-link">Month 3-4: Content</a>
+                        </li>
+                        <li class="toc-item toc-subsection">
+                            <a href="#section-3-3" class="toc-link">Month 5-6: Growth</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="toc-item">
+                    <a href="#section-4" class="toc-link">4. Channels and Tactics</a>
+                </li>
+                <li class="toc-item">
+                    <a href="#section-5" class="toc-link">5. Success Metrics</a>
+                    <ul class="toc-list">
+                        <li class="toc-item toc-subsection">
+                            <a href="#section-5-1" class="toc-link">5.1. KPI Framework</a>
+                        </li>
+                        <li class="toc-item toc-subsection">
+                            <a href="#section-5-2" class="toc-link">5.2. Internal KPIs</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <h1>Strategic DevRel Plan for Lightricks</h1>
+
+            <!-- Section 1 -->
+            <div class="accordion-section" id="section-1">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h2 class="accordion-title">1. Strategic Approach: How DevRel Can Establish Lightricks as a Top-Tier AI Company</h2>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Lightricks is a pioneer in AI-driven content creation, with products like Facetune, Videoleap, Photoleap, and LTX Studio, which includes the open-source LTX Video models. The company has made a significant strategic pivot to become an AI-first entity, with the release of its LTXV-13B open-source video generation model.</p>
+                    
+                    <p>DevRel will play a pivotal role in establishing Lightricks as a top-tier AI company by:</p>
+                    
+                    <h3>Championing the "Democratization of AI"</h3>
+                    <p>Lightricks' open-source models and accessible licensing directly challenge proprietary AI solutions, making cutting-edge generative AI accessible to a wider audience. DevRel will amplify this narrative by:</p>
+                    <ul>
+                        <li><strong>Showcasing accessibility:</strong> Creating tutorials and demos that highlight LTX Video's abilities, making advanced video generation available to independent creators and small businesses without prohibitive costs.</li>
+                        <li><strong>Fostering open collaboration:</strong> Encouraging contributions to LTX Video's open-source repositories on GitHub and Hugging Face, inviting developers to explore, extend, and contribute to the model's evolution.</li>
+                    </ul>
+                    
+                    <h3>Building Trust Through Ethical AI</h3>
+                    <p>Lightricks' strategic partnerships with Getty Images and Shutterstock for ethically sourced, commercially safe training data are a critical differentiator in an industry with intellectual property concerns. DevRel will highlight this commitment by:</p>
+                    <ul>
+                        <li><strong>Publishing transparency reports:</strong> Sharing insights into the ethical data sourcing process and the benefits of licensed content on the Lightricks AI Tech Blog, detailing how these partnerships ensure commercially safe and responsible AI development.</li>
+                        <li><strong>Hosting expert discussions:</strong> Organizing webinars or community discussions on responsible AI development, data provenance, and intellectual property in generative AI, featuring Lightricks' own researchers and external experts.</li>
+                    </ul>
+                    
+                    <h3>Cultivating AI Thought Leadership</h3>
+                    <p>Investing in thought leadership through DevRel can yield substantial returns, that may be significantly higher than traditional marketing campaigns. High-quality dev leadership, trained from within the company, can increase brand recognition and brand reputation/trust. DevRel will drive this by disseminating original research, featuring internal experts, and contributing to industry discussions.</p>
+                    
+                    <h3>Driving Product Adoption and Innovation</h3>
+                    <p>DevRel directly contributes to product adoption, fuels product improvement through feedback, builds brand visibility and loyalty, and aids in talent recruitment.</p>
+                    <p>DevRel will achieve this by:</p>
+                    <ul>
+                        <li><strong>Providing exceptional developer experience (DX):</strong> Ensuring comprehensive, easy-to-use documentation, SDKs, and APIs for all Lightricks AI products (Facetune, Videoleap, Photoleap, LTX Studio/Video), reducing time-to-first-success.</li>
+                        <li><strong>Gathering actionable feedback:</strong> Establishing direct channels (e.g., Discord, GitHub issues, surveys, beta programs) for developers to report bugs, suggest features, and share insights, which are then systematically fed back into product development cycles.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 2 -->
+            <div class="accordion-section" id="section-2">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h2 class="accordion-title">2. Key Initiatives: Prioritized Actions, Programs, and Campaigns</h2>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <p>To drive awareness, credibility, and engagement, Lightricks' DevRel strategy will prioritize the following initiatives:</p>
+                    
+                    <h3 id="section-2-1">2.1. Establish a Premier AI Tech Blog and Comprehensive Documentation Hub</h3>
+                    <p><strong>Challenge:</strong> Lightricks currently lacks a robust, accessible technical blog, and its main blog is consumer-focused. This is a significant gap for an "AI-first" company aiming for "AI thought leadership".</p>
+                    <p><strong>Initiative:</strong> Launch or significantly enhance a dedicated Lightricks AI Tech Blog and centralize all developer documentation. This will be the primary vehicle for thought leadership and technical enablement across all Lightricks AI products.</p>
+                    <p><strong>Rationale:</strong> Developers seek deep technical content, research insights, and comprehensive guides. High-quality technical content is crucial for establishing digital authority, improving search rankings, and attracting a technical audience. Addressing documentation issues can lead to improvements in time-to-first-success and double developer satisfaction.</p>
+                    
+                    <h4>Key Activities:</h4>
+                    <ul>
+                        <li><strong>Content Strategy Deep Dive:</strong> A robust content strategy involves systematically planning, creating, and distributing valuable, relevant, and consistent content to attract and retain a clearly defined audience.</li>
+                        <li><strong>Audience-centric content mapping and regular publishing cadence:</strong> Identifying the diverse needs of developers and mapping content types to address their specific pain points and interests across all products.</li>
+                        <li><strong>Pillar content development:</strong> Creating cornerstone content pieces that can be repurposed into various formats.</li>
+                        <li><strong>SEO and discoverability optimization:</strong> Ensuring all technical content is optimized for search engines and discoverable on platforms where developers seek information.</li>
+                        <li><strong>Tutorials & How-Tos:</strong> Create practical guides for integrating LTX Video with popular tools like ComfyUI, fine-tuning LoRAs, and building specific AI filmmaking applications.</li>
+                    </ul>
+                    
+                    <h3 id="section-2-2">2.2. Cultivate a Robust Internal Developer Advocacy Program</h3>
+                    <p><strong>Challenge:</strong> Lightricks has deep internal AI expertise, but this expertise needs to be mobilized for external advocacy.</p>
+                    <p><strong>Initiative:</strong> Establish a formal internal developer advocacy program to empower Lightricks' engineers and researchers as public spokespersons.</p>
+                    <p><strong>Rationale:</strong> Engineers are recognized as "perfect" advocates for driving change and authentic storytellers. Programs like Google Developer Experts (GDE) demonstrate how empowering internal experts amplifies a company's message and provides valuable feedback loops to product teams.</p>
+                    
+                    <h4>Key Activities:</h4>
+                    <ul>
+                        <li><strong>Advocate Identification & Training:</strong> Identify passionate engineers and researchers across all product teams. Provide training in public speaking, technical writing, and community engagement.</li>
+                        <li><strong>Content Contribution:</strong> Encourage internal advocates to author technical blog posts, create video tutorials, and present on Lightricks' AI innovations.</li>
+                    </ul>
+                    
+                    <h3 id="section-2-3">2.3. Foster a Vibrant and Engaged Developer Community</h3>
+                    <p><strong>Challenge:</strong> Lightricks has a sizable LTX Studio Discord server (56.1K members), but community presence can be fragmented across platforms.</p>
+                    <p><strong>Initiative:</strong> Implement a multi-platform community strategy, leveraging existing strengths and expanding engagement opportunities for all Lightricks AI products.</p>
+                    <p><strong>Rationale:</strong> A thriving community provides continuous feedback, peer-to-peer support, and drives organic growth. Active participation, high-quality interactions, and shared goals are key to engagement.</p>
+                    
+                    <h4>Key Activities:</h4>
+                    <ul>
+                        <li><strong>Discord as a Hub:</strong> Formalize the LTX Studio Discord as the primary real-time community hub for all Lightricks AI products.</li>
+                        <li><strong>Hackathons:</strong> Organize virtual and potentially in-person hackathons focused on Lightricks' AI capabilities across its product portfolio.</li>
+                        <li><strong>GitHub & Hugging Face Engagement:</strong> Actively monitor and engage with discussions, issues, and pull requests on Lightricks' repositories.</li>
+                        <li><strong>Ethical AI Community Niche:</strong> Cultivate a sub-community around ethical considerations in generative video and image AI.</li>
+                    </ul>
+                    
+                    <h3 id="section-2-4">2.4. Creative Social Media & Content Creator Collaboration</h3>
+                    <p><strong>Challenge:</strong> Bridge the gap between Lightricks' consumer-facing creative apps and its cutting-edge AI models to engage both creators and developers.</p>
+                    <p><strong>Initiative:</strong> Develop a dynamic social media content strategy across TikTok, Instagram, LinkedIn, and YouTube, and establish a formal program for collaborating with content creators.</p>
+                    <p><strong>Rationale:</strong> Social media platforms are powerful for quick learning, discovering new tools, and seeing practical applications of AI. Video content is highly shareable and engaging.</p>
+                    
+                    <h4>Key Activities:</h4>
+                    <ul>
+                        <li><strong>TikTok, Instagram Reels, & YouTube Shorts:</strong> "AI in Action" & "Creator to Coder" Series</li>
+                        <li><strong>YouTube Tutorials & Deep Dives:</strong> Longer-form, in-depth tutorials demonstrating complex workflows</li>
+                        <li><strong>LinkedIn:</strong> Professional thought leadership & innovator spotlights</li>
+                    </ul>
+                    
+                    <h3 id="section-2-5">2.5. Strategic Tech Podcast Engagement</h3>
+                    <p><strong>Challenge:</strong> Reach a highly technical and influential audience of AI/ML developers and thought leaders through trusted audio channels.</p>
+                    <p><strong>Initiative:</strong> Systematically engage with popular and renowned tech podcasts in Israel and globally, focusing on AI and machine learning.</p>
+                    <p><strong>Rationale:</strong> Podcasts are a trusted source of in-depth information for developers and tech professionals.</p>
+                    
+                    <h4>Key Activities:</h4>
+                    <ul>
+                        <li><strong>Targeted Guest Appearances:</strong> Pitch Lightricks' AI researchers, engineers, and DevRel leads as expert guests</li>
+                        <li><strong>Content Repurposing:</strong> Transcribe podcast interviews into blog posts, create video clips for social media</li>
+                    </ul>
+                    
+                    <h3 id="section-2-6">2.6. Strategic Partnerships with Academia</h3>
+                    <p><strong>Challenge:</strong> Expand Lightricks' reach and influence within the academic and startup ecosystems, fostering innovation and talent acquisition.</p>
+                    <p><strong>Initiative:</strong> Develop and execute strategic partnership programs with universities, startup accelerators, and incubators.</p>
+                    <p><strong>Rationale:</strong> University-industry collaborations accelerate research breakthroughs, provide access to new talent, and facilitate technology transfer.</p>
+                    
+                    <h4>Key Activities:</h4>
+                    <ul>
+                        <li><strong>University Collaborations:</strong> AI Research Grants/Credits, Guest Lectures & Workshops, Capstone Projects/Internships</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 3 -->
+            <div class="accordion-section" id="section-3">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h2 class="accordion-title">3. 6-Month Tactical Plan</h2>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <p>This roadmap outlines concrete actions for the first six months, focusing on quick wins and foundational activities, with a strong emphasis on creativity and unique engagement.</p>
+                    
+                    <h3 id="section-3-1">Month 1-2: Foundation & Internal Immersion</h3>
+                    <p><strong>Strategic Focus:</strong> Internal immersion, stakeholder alignment, deep understanding of internal developer capabilities, initial developer experience (DX) audit, and foundational content strategy.</p>
+                    
+                    <h4>Internal Immersion & Developer Understanding:</h4>
+                    <ul>
+                        <li><strong>Deep Dive with Engineering Teams:</strong> Conduct 1:1 meetings and small group sessions with engineers across all product teams.</li>
+                    </ul>
+                    
+                    <h4>Conferences:</h4>
+                    <ul>
+                        <li><strong>Attend & Scout:</strong> Attend 1-2 smaller, local AI/ML meetups or industry events in Israel.</li>
+                        <li><strong>Speaking:</strong> Focus on internal preparation and identifying potential speakers.</li>
+                    </ul>
+                    
+                    <h4>Content Ideas for Tech Blog:</h4>
+                    <ul>
+                        <li><strong>Launch/Revamp:</strong> Officially launch or significantly revamp the Lightricks AI Tech Blog.</li>
+                        <li>"Hello World" for LTX Video: A simple, step-by-step guide to getting started with LTX Video.</li>
+                        <li>"Under the Hood: Multiscale Rendering in LTX Video": A technical deep dive into Lightricks' innovative multiscale rendering technique.</li>
+                        <li>"AI Artistry Unlocked: The Generative Power of Photoleap": A technical exploration of Photoleap's generative AI features.</li>
+                    </ul>
+                    
+                    <h4>Social Media Content & Campaigns:</h4>
+                    <ul>
+                        <li><strong>TikTok/Instagram Reels:</strong> "AI in 15 Seconds" Teasers</li>
+                        <li><strong>LinkedIn:</strong> "Meet the Team" Series</li>
+                        <li><strong>"AI Daily Dose":</strong> Daily short posts sharing AI facts and tips</li>
+                    </ul>
+                    
+                    <h3 id="section-3-2">Month 3-4: Content & Initial Engagement</h3>
+                    <p><strong>Strategic Focus:</strong> Consistent content output, initial internal advocacy, deeper community engagement, and first creator collaborations.</p>
+                    
+                    <h4>Conferences:</h4>
+                    <ul>
+                        <li><strong>Attend & Network:</strong> Continue attending relevant local meetups.</li>
+                        <li><strong>Lightning Talks:</strong> Encourage internal advocates to deliver short talks at local meetups.</li>
+                    </ul>
+                    
+                    <h4>Content Ideas for Tech Blog:</h4>
+                    <ul>
+                        <li>"Integrating LTX Video with ComfyUI: Advanced Workflows"</li>
+                        <li>"The AI Behind Your Best Selfie: How Facetune Uses Deep Learning"</li>
+                    </ul>
+                    
+                    <h4>Social Media Content & Campaigns:</h4>
+                    <ul>
+                        <li><strong>TikTok/Instagram Reels:</strong> "Creator to Coder" Challenge Launch</li>
+                        <li><strong>LinkedIn:</strong> "AI Innovator Spotlight"</li>
+                        <li><strong>"DevRel AMA":</strong> Host live Q&A sessions</li>
+                    </ul>
+                    
+                    <h3 id="section-3-3">Month 5-6: Community Growth & Advocacy</h3>
+                    <p><strong>Strategic Focus:</strong> Major community event, scaling internal advocacy, targeted external presence, and deepening partnerships.</p>
+                    
+                    <h4>Conferences:</h4>
+                    <ul>
+                        <li><strong>Speak & Sponsor:</strong> Aim for speaking slots at industry-focused events.</li>
+                    </ul>
+                    
+                    <h4>Content Ideas for Tech Blog:</h4>
+                    <ul>
+                        <li>Hackathon Recap: Detailed blog post summarizing the hackathon</li>
+                        <li>"The Future of Generative Video: An LTX Perspective"</li>
+                        <li>"Optimizing LTX Video for Consumer Hardware"</li>
+                        <li>Podcast Interview Transcripts</li>
+                    </ul>
+                    
+                    <h4>Social Media Content & Campaigns:</h4>
+                    <ul>
+                        <li><strong>Hackathon Promotion:</strong> Multi-channel campaign to promote the hackathon</li>
+                        <li><strong>"Ethical AI in Practice" Campaign:</strong> Share case studies on ethical data sourcing</li>
+                        <li><strong>"AI Creator Spotlight":</strong> Feature successful creators using Lightricks' AI products</li>
+                        <li><strong>YouTube Tutorials:</strong> "Photoleap AI Masterclass" series</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 4 -->
+            <div class="accordion-section" id="section-4">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h2 class="accordion-title">4. Channels and Tactics</h2>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Lightricks' DevRel strategy will leverage a multi-channel approach to reach, engage, and support developers effectively across its entire product portfolio.</p>
+                    
+                    <h3>Content (Inform, Educate, Inspire)</h3>
+                    <ul>
+                        <li><strong>Dedicated AI Tech Blog:</strong> The primary channel for in-depth technical articles, research insights, tutorials, and thought leadership pieces covering Facetune, Videoleap, Photoleap, and LTX Studio/Video.</li>
+                        <li><strong>Documentation Hub:</strong> Comprehensive, up-to-date API references, SDK guides, installation instructions, and examples for all AI-powered features.</li>
+                        <li><strong>Video Content:</strong> Tutorials, quick tips, product demos, "behind-the-scenes" of AI development, interviews with engineers, and hackathon recaps.</li>
+                        <li><strong>Podcasts:</strong> Guest appearances and potential sponsored segments on leading AI/ML and tech podcasts.</li>
+                    </ul>
+                    
+                    <h3>Events (Connect, Innovate, Recruit)</h3>
+                    <ul>
+                        <li><strong>Hackathons:</strong> Virtual and in-person events to drive creative use cases, gather feedback, and identify talent.</li>
+                        <li><strong>Industry Conferences:</strong> Strategic participation at major AI/ML conferences to enhance brand visibility and establish thought leadership.</li>
+                        <li><strong>Local Meetups/Workshops:</strong> Hosting or speaking at smaller, regional developer meetups to foster direct connections.</li>
+                    </ul>
+                    
+                    <h3>Communities (Engage, Support, Advocate)</h3>
+                    <ul>
+                        <li><strong>LTX Studio Discord Server:</strong> The central hub for real-time communication, support, Q&A, and community-driven discussions.</li>
+                        <li><strong>GitHub & Hugging Face:</strong> Platforms for code contributions, issue tracking, model sharing, and collaborative development.</li>
+                        <li><strong>Reddit:</strong> Engaging in relevant subreddits where generative AI discussions are active.</li>
+                        <li><strong>LinkedIn:</strong> Professional networking, sharing company news, technical content, and promoting career opportunities.</li>
+                        <li><strong>Internal Developer Advocacy:</strong> Mobilizing Lightricks' own engineers and researchers to share their expertise.</li>
+                    </ul>
+                    
+                    <h3>Partnerships (Expand Reach, Validate, Accelerate)</h3>
+                    <ul>
+                        <li><strong>University Partnerships:</strong> Collaborations with academic institutions for research, talent acquisition, and providing API access.</li>
+                        <li><strong>Startup Accelerators & Incubators:</strong> Engaging with accelerators to offer LTX Video's free licensing for startups.</li>
+                        <li><strong>Content Creator Partnerships:</strong> Formalized collaborations with digital content creators to showcase Lightricks' AI products.</li>
+                    </ul>
+                    
+                    <h3>Demos (Showcase, Educate, Convert)</h3>
+                    <ul>
+                        <li><strong>Interactive Online Demos:</strong> Providing accessible, hands-on experiences with all AI products.</li>
+                        <li><strong>Live Coding Sessions/Webinars:</strong> Demonstrating practical applications and technical capabilities.</li>
+                        <li><strong>Personalized Demos:</strong> For enterprise prospects or key partners, showcasing tailored use cases.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 5 -->
+            <div class="accordion-section" id="section-5">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h2 class="accordion-title">5. Success Metrics: Defining and Measuring Success</h2>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <h3 id="section-5-1">5.1. Comprehensive KPI Framework</h3>
+                    <p>The KPI framework will encompass metrics across awareness, adoption, and advocacy, directly linking them to business impact on a 6 month span.</p>
+                    
+                    <h4>Awareness Metrics</h4>
+                    <p>Measures how visible Lightricks' products and brand are within the developer community.</p>
+                    <ul>
+                        <li><strong>Share of Voice:</strong> Proportion of online conversations about Lightricks vs. competitors across all AI products.</li>
+                        <li><strong>Branded Search Volume:</strong> Frequency of direct searches for "Lightricks," "LTX Studio," "LTX Video," "Facetune AI," "Videoleap AI," or "Photoleap AI."</li>
+                        <li><strong>Social Mentions & Impressions:</strong> Tracking mentions across social media platforms and content reach for all AI products.</li>
+                        <li><strong>Website Traffic (Developer Pages):</strong> Unique visitors and total visits to the tech blog, documentation, and GitHub repositories.</li>
+                        <li><strong>Podcast Listenership/Downloads:</strong> Tracking audience size and engagement for podcasts featuring Lightricks' AI experts.</li>
+                    </ul>
+                    
+                    <h4>Adoption Metrics</h4>
+                    <p>Focuses on how many developers are using Lightricks' products and how deeply they are integrated.</p>
+                    <ul>
+                        <li><strong>Model Downloads:</strong> Tracking downloads of LTX Video models from GitHub and Hugging Face.</li>
+                        <li><strong>Sign-ups/Activated Sign-ups:</strong> New registrations for LTX Studio or any developer programs.</li>
+                        <li><strong>Product Usage (API Calls/Feature Usage):</strong> Measures how developers interact with the product.</li>
+                        <li><strong>Time to First Success (TTFS):</strong> How quickly a new developer can achieve a first meaningful output.</li>
+                    </ul>
+                    
+                    <h4>Advocacy Metrics</h4>
+                    <p>Measures how effectively developers become champions for Lightricks' products.</p>
+                    <ul>
+                        <li><strong>Community Growth & Active Participation:</strong> Number of new members and active participants in community channels.</li>
+                        <li><strong>Content Engagement:</strong> Likes, shares, comments, and other interactions on developer-focused content.</li>
+                        <li><strong>Net Promoter Score (NPS):</strong> Measures developer satisfaction and willingness to recommend Lightricks' AI products.</li>
+                        <li><strong>Creator-Generated Advocacy:</strong> Tracking reach, engagement, and conversions driven by content creators.</li>
+                    </ul>
+                    
+                    <h3 id="section-5-2">5.2. Internal KPIs (Measuring Lightricks' Devs' Engagement)</h3>
+                    <p>Measuring the engagement and satisfaction of Lightricks' internal developers is crucial for fostering a strong internal culture and ensuring authentic external advocacy.</p>
+                    
+                    <ul>
+                        <li><strong>Internal Knowledge Sharing:</strong> Monitor contributions to internal knowledge bases, participation in internal communities of practice, and attendance at internal tech talks or workshops.</li>
+                        <li><strong>Internal Advocacy Program Engagement:</strong> Track the number of engineers participating in the internal advocacy program, the frequency of their content contributions, and the reach/engagement of their internal shares.</li>
+                        <li><strong>Internal Advocacy Metrics:</strong> Employee adoption of advocacy programs, share-rate of internal content, and earned media value from dev employee shares.</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Accordion functionality
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const isActive = header.classList.contains('active');
+            
+            // Don't close other accordions - keep them open
+            // Just toggle the current accordion
+            if (isActive) {
+                header.classList.remove('active');
+                content.classList.remove('active');
+            } else {
+                header.classList.add('active');
+                content.classList.add('active');
+            }
+        }
+
+        // Smooth scrolling for TOC links
+        document.querySelectorAll('.toc-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                
+                if (targetElement) {
+                    // Open the accordion if it's closed
+                    const accordionSection = targetElement.closest('.accordion-section');
+                    if (accordionSection) {
+                        const header = accordionSection.querySelector('.accordion-header');
+                        const content = accordionSection.querySelector('.accordion-content');
+                        
+                        if (!header.classList.contains('active')) {
+                            toggleAccordion(header);
+                        }
+                        
+                        // For main sections, scroll to the header instead of content
+                        if (targetId.match(/^section-\d+$/)) {
+                            setTimeout(() => {
+                                header.scrollIntoView({
+                                    behavior: 'smooth',
+                                    block: 'start'
+                                });
+                            }, 350);
+                            return;
+                        }
+                    }
+                    
+                    // For subsections, scroll to the specific element
+                    setTimeout(() => {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }, 350);
+                }
+            });
+        });
+
+        // Active TOC link tracking
+        function updateActiveTocLink() {
+            const sections = document.querySelectorAll('[id^="section-"]');
+            const tocLinks = document.querySelectorAll('.toc-link');
+            
+            let activeSection = null;
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= 100 && rect.bottom >= 100) {
+                    activeSection = section;
+                }
+            });
+            
+            tocLinks.forEach(link => link.classList.remove('active'));
+            
+            if (activeSection) {
+                const activeLink = document.querySelector(`[href="#${activeSection.id}"]`);
+                if (activeLink) {
+                    activeLink.classList.add('active');
+                }
+            }
+        }
+
+        // Update active TOC link on scroll
+        window.addEventListener('scroll', updateActiveTocLink);
+        window.addEventListener('load', updateActiveTocLink);
+    </script>
+</body>
+</html>

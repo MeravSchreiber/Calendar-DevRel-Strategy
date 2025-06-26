@@ -244,6 +244,7 @@ class DevRelCalendar {
     }
 
     setupEventListeners() {
+        // Top navigation
         document.getElementById('prevMonth').addEventListener('click', () => {
             this.currentDate.setMonth(this.currentDate.getMonth() - 1);
             this.renderCalendar();
@@ -252,6 +253,19 @@ class DevRelCalendar {
         document.getElementById('nextMonth').addEventListener('click', () => {
             this.currentDate.setMonth(this.currentDate.getMonth() + 1);
             this.renderCalendar();
+        });
+
+        // Bottom pagination
+        document.getElementById('prevMonthBottom').addEventListener('click', () => {
+            this.currentDate.setMonth(this.currentDate.getMonth() - 1);
+            this.renderCalendar();
+            this.scrollToTop();
+        });
+
+        document.getElementById('nextMonthBottom').addEventListener('click', () => {
+            this.currentDate.setMonth(this.currentDate.getMonth() + 1);
+            this.renderCalendar();
+            this.scrollToTop();
         });
 
         document.getElementById('closeModal').addEventListener('click', () => {
@@ -268,11 +282,14 @@ class DevRelCalendar {
     renderCalendar() {
         const calendar = document.getElementById('calendar');
         const currentMonthDisplay = document.getElementById('currentMonth');
+        const currentMonthBottom = document.getElementById('currentMonthBottom');
         
         const year = this.currentDate.getFullYear();
         const month = this.currentDate.getMonth();
         
-        currentMonthDisplay.textContent = `${this.getMonthName(month)} ${year}`;
+        const monthYearText = `${this.getMonthName(month)} ${year}`;
+        currentMonthDisplay.textContent = monthYearText;
+        currentMonthBottom.textContent = monthYearText;
         
         const firstDay = new Date(year, month, 1);
         const lastDay = new Date(year, month + 1, 0);
@@ -418,6 +435,14 @@ class DevRelCalendar {
 
     isToday(date) {
         return date.toDateString() === this.today.toDateString();
+    }
+
+    scrollToTop() {
+        // Scroll to the top of the calendar smoothly
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
     }
 }
 

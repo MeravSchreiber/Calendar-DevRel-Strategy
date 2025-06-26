@@ -3,145 +3,250 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevRel Manager Onboarding Calendar - Lightricks</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Merav Lubick - DevRel Assignment</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.4;
+        }
+
+        .description {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 50px;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 18px 36px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            min-width: 200px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .cta-button.secondary {
+            background: linear-gradient(135deg, #764ba2, #667eea);
+            box-shadow: 0 10px 30px rgba(118, 75, 162, 0.3);
+        }
+
+        .cta-button.secondary:hover {
+            box-shadow: 0 15px 40px rgba(118, 75, 162, 0.4);
+        }
+
+        .author {
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+            
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .cta-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .description {
+                font-size: 1rem;
+            }
+        }
+    </style>
 </head>
 <body>
     <div class="container">
-        <header class="header">
-            <div class="header-content">
-                <div class="logo-section">
-                    <div class="logo">
-                        <i class="fas fa-calendar-alt"></i>
-                    </div>
-                    <div class="title">
-                        <h1>DevRel Manager Onboarding</h1>
-                        <p>Lightricks - August 2025-January 2026</p>
-                    </div>
-                </div>
-                <div class="controls">
-                    <button id="prevMonth" class="nav-btn">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <h2 id="currentMonth">August 2025</h2>
-                    <button id="nextMonth" class="nav-btn">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-                </div>
-            </div>
-        </header>
-
-        <div class="legend">
-            <div class="legend-item">
-                <span class="legend-color strategic"></span>
-                <span>Strategic</span>
-            </div>
-            <div class="legend-item">
-                <span class="legend-color tactical"></span>
-                <span>Tactical</span>
-            </div>
-            <div class="legend-item">
-                <span class="legend-color creative"></span>
-                <span>Creative</span>
-            </div>
-            <div class="legend-item">
-                <span class="legend-color external"></span>
-                <span>External</span>
-            </div>
-            <div class="legend-item">
-                <span class="legend-color recurring"></span>
-                <span>Recurring</span>
-            </div>
-            <div class="legend-item">
-                <span class="legend-color university"></span>
-                <span>University</span>
-            </div>
-            <div class="legend-item">
-                <span class="legend-color startup"></span>
-                <span>Startup</span>
-            </div>
-            <div class="legend-item">
-                <span class="legend-color influencer"></span>
-                <span>Influencer</span>
-            </div>
-
-        </div>
-
-        <div class="calendar-container">
-            <div class="weekdays">
-                <div class="weekday">Sun</div>
-                <div class="weekday">Mon</div>
-                <div class="weekday">Tue</div>
-                <div class="weekday">Wed</div>
-                <div class="weekday">Thu</div>
-                <div class="weekday">Fri</div>
-                <div class="weekday">Sat</div>
-            </div>
-            <div id="calendar" class="calendar"></div>
-        </div>
-
-        <div id="meetingModal" class="modal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h3 id="modalTitle">Meeting Details</h3>
-                    <button class="close-btn" id="closeModal">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <div class="meeting-info">
-                        <div class="info-row">
-                            <strong>Date:</strong>
-                            <span id="modalDate"></span>
-                        </div>
-                        <div class="info-row">
-                            <strong>Type:</strong>
-                            <span id="modalType"></span>
-                        </div>
-                        <div class="info-row">
-                            <strong>Duration:</strong>
-                            <span id="modalDuration"></span>
-                        </div>
-                        <div class="info-row">
-                            <strong>Participants:</strong>
-                            <span id="modalParticipants"></span>
-                        </div>
-                        <div class="info-row">
-                            <strong>Objectives:</strong>
-                            <p id="modalObjectives"></p>
-                        </div>
-                        <div class="info-row">
-                            <strong>Outcome Goal:</strong>
-                            <p id="modalOutcome"></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="stats-panel">
-            <div class="stat-card">
-                <div class="stat-number" id="totalMeetings">0</div>
-                <div class="stat-label">Total Meetings</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number" id="totalHours">0</div>
-                <div class="stat-label">Total Hours</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number" id="externalEvents">0</div>
-                <div class="stat-label">External Events</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number" id="recurringMeetings">0</div>
-                <div class="stat-label">Recurring Meetings</div>
-            </div>
+                <h1 class="main-title" id="mainTitle"></h1>
+        <p class="author fade-in" id="author">by Merav Lubick</p>
+        <p class="subtitle fade-in" id="subtitle">Home Assignment</p>
+        <p class="description fade-in" id="description"></p>
+        <div class="cta-container fade-in" id="ctaContainer">
+            <a href="assignment.html" class="cta-button">Full Assignment</a>
+            <a href="calendar.html" class="cta-button secondary">Mock 6 Month Calendar</a>
         </div>
     </div>
 
-    <script src="meetings-data.js"></script>
-    <script src="script.js"></script>
+    <script>
+        // Typewriter effect function
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else {
+                    // After typewriter completes, start the sequential animations
+                    setTimeout(() => {
+                        showAuthor();
+                    }, 300);
+                }
+            }
+            type();
+        }
+
+        // Sequential animation functions
+        function showAuthor() {
+            const author = document.getElementById('author');
+            author.classList.add('show');
+            setTimeout(() => {
+                showSubtitle();
+            }, 600); // Wait for author animation to complete
+        }
+
+        function showSubtitle() {
+            const subtitle = document.getElementById('subtitle');
+            subtitle.classList.add('show');
+            setTimeout(() => {
+                showDescription();
+            }, 600); // Wait for subtitle animation to complete
+        }
+
+        function showDescription() {
+            const description = document.getElementById('description');
+            description.innerHTML = 'This assignment showcases a comprehensive DevRel strategy through both strategic documentation and a practical 6-month implementation calendar starting in August.';
+            description.classList.add('show');
+            setTimeout(() => {
+                showButtons();
+            }, 600); // Wait for description animation to complete
+        }
+
+        function showButtons() {
+            const ctaContainer = document.getElementById('ctaContainer');
+            ctaContainer.classList.add('show');
+        }
+
+        // Start the animation when page loads
+        window.addEventListener('load', () => {
+            // Check if animations have been shown before
+            const animationsShown = sessionStorage.getItem('animationsShown');
+            const mainTitle = document.getElementById('mainTitle');
+            
+            if (animationsShown) {
+                // Skip animations and show everything immediately
+                mainTitle.innerHTML = 'Lightricks DevRel Assignment';
+                document.getElementById('author').classList.add('show');
+                document.getElementById('subtitle').classList.add('show');
+                const description = document.getElementById('description');
+                description.innerHTML = 'This assignment showcases a comprehensive DevRel strategy through both strategic documentation and a practical 6-month implementation calendar starting in August.';
+                description.classList.add('show');
+                document.getElementById('ctaContainer').classList.add('show');
+            } else {
+                // Show animations and mark as shown
+                typeWriter(mainTitle, 'Lightricks DevRel Assignment', 60);
+                sessionStorage.setItem('animationsShown', 'true');
+            }
+        });
+
+        // Handle full assignment button - now links to assignment page
+        // No JavaScript needed since it's a direct link
+    </script>
 </body>
 </html> 
